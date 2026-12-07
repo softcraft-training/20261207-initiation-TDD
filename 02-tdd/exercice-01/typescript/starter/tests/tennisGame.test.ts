@@ -120,4 +120,22 @@ describe("TennisGame", () => {
     // Assert
     expect(result).toBe("Égalité");
   });
+
+  test("40 - 40, puis le serveur marque → \"Avantage serveur\"", () => {
+    // Arrange
+    const game = new TennisGame();
+    game.serverScores();
+    game.serverScores();
+    game.serverScores();
+    game.receiverScores();
+    game.receiverScores();
+    game.receiverScores();
+    game.serverScores();
+
+    // Act
+    const result = game.score();
+
+    // Assert
+    expect(result).toBe("Avantage serveur");
+  });
 });
