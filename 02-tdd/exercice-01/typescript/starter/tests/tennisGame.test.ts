@@ -176,5 +176,25 @@ describe("TennisGame", () => {
         // Assert
         expect(result).toBe("Égalité");
     })
+
+    test("avantage serveur, puis le serveur marque → \"Jeu serveur\"", () => {
+        // Arrange
+        const game = new TennisGame();
+        game.serverScores();
+        game.serverScores();
+        game.serverScores();
+        game.receiverScores();
+        game.receiverScores();
+        game.receiverScores();
+        game.serverScores();
+
+        game.serverScores()
+
+        // Act
+        const result = game.score();
+
+        // Assert
+        expect(result).toBe("Jeu serveur");
+    });
 });
 
