@@ -118,6 +118,6 @@ describe("TennisGame", () => {
     const result = game.score();
 
     // Assert
-    expect(result).toBe("40 - 40");
+    expect(result).toBe("Égalité");
   });
 });
