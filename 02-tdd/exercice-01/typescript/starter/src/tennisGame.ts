@@ -15,6 +15,9 @@ export class TennisGame {
     if(this.serverPoint >= 4) {
       return 'Jeu serveur';
     }
+    if(this.receiverPoint >= 4) {
+      return 'Jeu receveur';
+    }
 
     return `${points[this.serverPoint]} - ${points[this.receiverPoint]}`;
   }

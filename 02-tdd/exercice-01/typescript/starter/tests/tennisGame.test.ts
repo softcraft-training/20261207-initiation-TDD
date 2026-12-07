@@ -103,4 +103,21 @@ describe("TennisGame", () => {
     // Assert
     expect(result).toBe("Jeu receveur");
   });
+
+  test("les deux joueurs marquent 3 points → \"Égalité\"", () => {
+    // Arrange
+    const game = new TennisGame();
+    game.serverScores();
+    game.serverScores();
+    game.serverScores();
+    game.receiverScores();
+    game.receiverScores();
+    game.receiverScores();
+
+    // Act
+    const result = game.score();
+
+    // Assert
+    expect(result).toBe("40 - 40");
+  });
 });
