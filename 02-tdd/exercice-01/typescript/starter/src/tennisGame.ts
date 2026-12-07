@@ -6,6 +6,8 @@ export class TennisGame {
       serverPoints = 15;
     } else if(points === 2){
       serverPoints = 30;
+    } else if(points === 3){
+      serverPoints = 40;
     }
   }
 
@@ -14,7 +16,7 @@ export class TennisGame {
   }
 
   score(): string {
-    this.serverScores(2);
+    this.serverScores(3);
     return `${serverPoints} - 0`;
   }
 }
