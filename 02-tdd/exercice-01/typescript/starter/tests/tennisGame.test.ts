@@ -196,5 +196,25 @@ describe("TennisGame", () => {
         // Assert
         expect(result).toBe("Jeu serveur");
     });
+
+    test("avantage receveur, puis le receveur marque → \"Jeu receveur\"", () => {
+        // Arrange
+        const game = new TennisGame();
+        game.serverScores();
+        game.serverScores();
+        game.serverScores();
+        game.receiverScores();
+        game.receiverScores();
+        game.receiverScores();
+        game.receiverScores();
+
+        game.receiverScores();
+
+        // Act
+        const result = game.score();
+
+        // Assert
+        expect(result).toBe("Jeu receveur");
+    });
 });
 
