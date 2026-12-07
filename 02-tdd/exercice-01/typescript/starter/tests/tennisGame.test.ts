@@ -1,159 +1,180 @@
-import { TennisGame } from "../src/tennisGame";
+import {TennisGame} from "../src/tennisGame";
 
 describe("TennisGame", () => {
-  test("score is 0 - 0 at the start of the game", () => {
-    // Arrange
-    const game = new TennisGame();
+    test("score is 0 - 0 at the start of the game", () => {
+        // Arrange
+        const game = new TennisGame();
 
-    // Act
-    const result = game.score();
+        // Act
+        const result = game.score();
 
-    // Assert
-    expect(result).toBe("0 - 0");
-  });
+        // Assert
+        expect(result).toBe("0 - 0");
+    });
 
-  test("le serveur marque 1 point → \"15 - 0\"", () => {
-    // Arrange
-    const game = new TennisGame();
-    game.serverScores();
-    // Act
-    const result = game.score();
+    test("le serveur marque 1 point → \"15 - 0\"", () => {
+        // Arrange
+        const game = new TennisGame();
+        game.serverScores();
+        // Act
+        const result = game.score();
 
-    // Assert
-    expect(result).toBe("15 - 0");
-  });
+        // Assert
+        expect(result).toBe("15 - 0");
+    });
 
-  test("le serveur marque 2 points → \"30 - 0\"", () => {
-    // Arrange
-    const game = new TennisGame();
-    game.serverScores();
-    game.serverScores();
+    test("le serveur marque 2 points → \"30 - 0\"", () => {
+        // Arrange
+        const game = new TennisGame();
+        game.serverScores();
+        game.serverScores();
 
-    // Act
-    const result = game.score();
+        // Act
+        const result = game.score();
 
-    // Assert
-    expect(result).toBe("30 - 0");
-  });
+        // Assert
+        expect(result).toBe("30 - 0");
+    });
 
-  test("le serveur marque 3 points → \"40 - 0\"", () => {
-    // Arrange
-    const game = new TennisGame();
-    game.serverScores();
-    game.serverScores();
-    game.serverScores();
+    test("le serveur marque 3 points → \"40 - 0\"", () => {
+        // Arrange
+        const game = new TennisGame();
+        game.serverScores();
+        game.serverScores();
+        game.serverScores();
 
-    // Act
-    const result = game.score();
+        // Act
+        const result = game.score();
 
-    // Assert
-    expect(result).toBe("40 - 0");
-  });
-  test("le receveur marque 1 point → \"0 - 15\"", () => {
-    // Arrange
-    const game = new TennisGame();
-    game.receiverScores();
+        // Assert
+        expect(result).toBe("40 - 0");
+    });
+    test("le receveur marque 1 point → \"0 - 15\"", () => {
+        // Arrange
+        const game = new TennisGame();
+        game.receiverScores();
 
-    // Act
-    const result = game.score();
+        // Act
+        const result = game.score();
 
-    // Assert
-    expect(result).toBe("0 - 15");
-  });
-  test("le serveur marque 1 point et le receveur 2 points → \"15 - 30\"", () => {
-    // Arrange
-    const game = new TennisGame();
-    game.serverScores();
-    game.receiverScores();
-    game.receiverScores();
+        // Assert
+        expect(result).toBe("0 - 15");
+    });
+    test("le serveur marque 1 point et le receveur 2 points → \"15 - 30\"", () => {
+        // Arrange
+        const game = new TennisGame();
+        game.serverScores();
+        game.receiverScores();
+        game.receiverScores();
 
-    // Act
-    const result = game.score();
+        // Act
+        const result = game.score();
 
-    // Assert
-    expect(result).toBe("15 - 30");
-  });
+        // Assert
+        expect(result).toBe("15 - 30");
+    });
 
-  test("le serveur marque 4 points -> \"Jeu serveur\"", () => {
-    // Arrange
-    const game = new TennisGame();
-    game.serverScores();
-    game.serverScores();
-    game.serverScores();
-    game.serverScores();
+    test("le serveur marque 4 points -> \"Jeu serveur\"", () => {
+        // Arrange
+        const game = new TennisGame();
+        game.serverScores();
+        game.serverScores();
+        game.serverScores();
+        game.serverScores();
 
-    // Act
-    const result = game.score();
+        // Act
+        const result = game.score();
 
-    // Assert
-    expect(result).toBe("Jeu serveur");
-  });
+        // Assert
+        expect(result).toBe("Jeu serveur");
+    });
 
-  test("le receveur marque 4 points -> \"Jeu receveur\"", () => {
-    // Arrange
-    const game = new TennisGame();
-    game.receiverScores();
-    game.receiverScores();
-    game.receiverScores();
-    game.receiverScores();
+    test("le receveur marque 4 points -> \"Jeu receveur\"", () => {
+        // Arrange
+        const game = new TennisGame();
+        game.receiverScores();
+        game.receiverScores();
+        game.receiverScores();
+        game.receiverScores();
 
-    // Act
-    const result = game.score();
+        // Act
+        const result = game.score();
 
-    // Assert
-    expect(result).toBe("Jeu receveur");
-  });
+        // Assert
+        expect(result).toBe("Jeu receveur");
+    });
 
-  test("les deux joueurs marquent 3 points → \"Égalité\"", () => {
-    // Arrange
-    const game = new TennisGame();
-    game.serverScores();
-    game.serverScores();
-    game.serverScores();
-    game.receiverScores();
-    game.receiverScores();
-    game.receiverScores();
+    test("les deux joueurs marquent 3 points → \"Égalité\"", () => {
+        // Arrange
+        const game = new TennisGame();
+        game.serverScores();
+        game.serverScores();
+        game.serverScores();
+        game.receiverScores();
+        game.receiverScores();
+        game.receiverScores();
 
-    // Act
-    const result = game.score();
+        // Act
+        const result = game.score();
 
-    // Assert
-    expect(result).toBe("Égalité");
-  });
+        // Assert
+        expect(result).toBe("Égalité");
+    });
 
-  test("40 - 40, puis le serveur marque → \"Avantage serveur\"", () => {
-    // Arrange
-    const game = new TennisGame();
-    game.serverScores();
-    game.serverScores();
-    game.serverScores();
-    game.receiverScores();
-    game.receiverScores();
-    game.receiverScores();
-    game.serverScores();
+    test("40 - 40, puis le serveur marque → \"Avantage serveur\"", () => {
+        // Arrange
+        const game = new TennisGame();
+        game.serverScores();
+        game.serverScores();
+        game.serverScores();
+        game.receiverScores();
+        game.receiverScores();
+        game.receiverScores();
+        game.serverScores();
 
-    // Act
-    const result = game.score();
+        // Act
+        const result = game.score();
 
-    // Assert
-    expect(result).toBe("Avantage serveur");
-  });
+        // Assert
+        expect(result).toBe("Avantage serveur");
+    });
 
-  test("40 - 40, puis le receveur marque → \"Avantage receveur\"", () => {
-    // Arrange
-    const game = new TennisGame();
-    game.serverScores();
-    game.serverScores();
-    game.serverScores();
-    game.receiverScores();
-    game.receiverScores();
-    game.receiverScores();
-    game.receiverScores();
+    test("40 - 40, puis le receveur marque → \"Avantage receveur\"", () => {
+        // Arrange
+        const game = new TennisGame();
+        game.serverScores();
+        game.serverScores();
+        game.serverScores();
+        game.receiverScores();
+        game.receiverScores();
+        game.receiverScores();
+        game.receiverScores();
 
-    // Act
-    const result = game.score();
+        // Act
+        const result = game.score();
 
-    // Assert
-    expect(result).toBe("Avantage receveur");
-  });
+        // Assert
+        expect(result).toBe("Avantage receveur");
+    });
+
+    test("avantage serveur, puis le receveur marque → \"Égalité\"", () => {
+        // Arrange
+        const game = new TennisGame();
+        game.serverScores();
+        game.serverScores();
+        game.serverScores();
+        game.receiverScores();
+        game.receiverScores();
+        game.receiverScores();
+        game.serverScores();
+
+        game.receiverScores()
+
+        // Act
+        const result = game.score();
+
+        // Assert
+        expect(result).toBe("Égalité");
+    })
 });
+
