@@ -1,5 +1,32 @@
 import {TennisGame} from "../src/tennisGame";
 
+
+class TennisGameBuilder
+{
+    private points: string[] = [];
+
+    public serverScores(numberOfPoints: number): TennisGameBuilder {
+        for(let i = 0; i < numberOfPoints; i++) {
+            this.points.push("server");
+        }
+        return this;
+    }
+
+    public receiverScores(numberOfPoints: number): TennisGameBuilder {
+        for(let i = 0; i < numberOfPoints; i++) {
+            this.points.push("receiver");
+        }
+        return this;
+    }
+
+    public build(): TennisGame {
+        const tennisGame = new TennisGame();
+        this.points.forEach(point => {
+            if (point === "server") { tennisGame.serverScores(); } else { tennisGame.receiverScores(); }
+        });
+        return tennisGame;
+    }
+}
 describe("TennisGame", () => {
     test("score is 0 - 0 at the start of the game", () => {
         // Arrange
@@ -123,14 +150,19 @@ describe("TennisGame", () => {
 
     test("40 - 40, puis le serveur marque → \"Avantage serveur\"", () => {
         // Arrange
-        const game = new TennisGame();
-        game.serverScores();
-        game.serverScores();
-        game.serverScores();
-        game.receiverScores();
-        game.receiverScores();
-        game.receiverScores();
-        game.serverScores();
+        // const game = new TennisGame();
+        // game.serverScores();
+        // game.serverScores();
+        // game.serverScores();
+        // game.receiverScores();
+        // game.receiverScores();
+        // game.receiverScores();
+        // game.serverScores();
+        //
+        const game = new TennisGameBuilder()
+            .serverScores(3)
+            .receiverScores(3)
+            .serverScores(1).build();
 
         // Act
         const result = game.score();
