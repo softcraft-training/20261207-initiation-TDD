@@ -6,7 +6,7 @@ describe("TennisGame", () => {
     const game = new TennisGame();
 
     // Act
-    const result = game.score(0);
+    const result = game.score(0, 0);
 
     // Assert
     expect(result).toBe("0 - 0");
@@ -16,7 +16,7 @@ describe("TennisGame", () => {
     const game = new TennisGame();
 
     // Act
-    const result = game.score(1);
+    const result = game.score(1, 0);
 
     // Assert
     expect(result).toBe("15 - 0");
@@ -26,7 +26,7 @@ describe("TennisGame", () => {
     const game = new TennisGame();
 
     // Act
-    const result = game.score(2);
+    const result = game.score(2, 0);
 
     // Assert
     expect(result).toBe("30 - 0");
@@ -36,7 +36,7 @@ describe("TennisGame", () => {
     const game = new TennisGame();
 
     // Act
-    const result = game.score(3);
+    const result = game.score(3, 0);
 
     // Assert
     expect(result).toBe("40 - 0");
@@ -46,9 +46,19 @@ describe("TennisGame", () => {
     const game = new TennisGame();
 
     // Act
-    const result = game.score(0);
+    const result = game.score(0, 1);
 
     // Assert
     expect(result).toBe("0 - 15");
+  });
+  test("le serveur marque 1 point et le receveur 2 points → \"15 - 30\"", () => {
+    // Arrange
+    const game = new TennisGame();
+
+    // Act
+    const result = game.score(1, 2);
+
+    // Assert
+    expect(result).toBe("15 - 30");
   });
 });

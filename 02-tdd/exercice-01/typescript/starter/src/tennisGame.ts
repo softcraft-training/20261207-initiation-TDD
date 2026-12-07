@@ -1,22 +1,29 @@
-let serverPoints = 0;
+
 export class TennisGame {
 
-  serverScores(points: number): void {
+  calculateScore(points: number): number {
     if(points === 1){
-      serverPoints = 15;
+      return 15;
     } else if(points === 2){
-      serverPoints = 30;
+      return 30;
     } else if(points === 3){
-      serverPoints = 40;
+      return 40;
+    } else {
+      return 0;
     }
   }
 
-  receiverScores(): void {
-    throw new Error("À implémenter");
+  serverScores(points: number): number {
+    return this.calculateScore(points);
   }
 
-  score(sPoints: number): string {
-    this.serverScores(sPoints);
-    return `${serverPoints} - 0`;
+  receiverScores(points: number): number {
+    return this.calculateScore(points);
+  }
+
+  score(sPoints: number, rPoints: number): string {
+    const serverPoints = this.serverScores(sPoints);
+    const receiverPoints = this.receiverScores(rPoints);
+    return `${serverPoints} - ${receiverPoints}`;
   }
 }
