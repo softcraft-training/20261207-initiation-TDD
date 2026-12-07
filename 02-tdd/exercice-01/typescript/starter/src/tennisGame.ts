@@ -24,6 +24,9 @@ export class TennisGame {
   score(sPoints: number, rPoints: number): string {
     const serverPoints = this.serverScores(sPoints);
     const receiverPoints = this.receiverScores(rPoints);
+    if(sPoints === 4 && rPoints <= 2 ){
+      return 'Jeu serveur';
+    }
     return `${serverPoints} - ${receiverPoints}`;
   }
 }
