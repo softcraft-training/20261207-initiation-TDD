@@ -31,4 +31,14 @@ describe("TennisGame", () => {
     // Assert
     expect(result).toBe("30 - 0");
   });
+  test("le serveur marque 3 points → \"40 - 0\"", () => {
+    // Arrange
+    const game = new TennisGame();
+
+    // Act
+    const result = game.score();
+
+    // Assert
+    expect(result).toBe("40 - 0");
+  });
 });
