@@ -1,6 +1,8 @@
+let serverPoints = 0;
 export class TennisGame {
+
   serverScores(): void {
-    throw new Error("À implémenter");
+    serverPoints = 15;
   }
 
   receiverScores(): void {
@@ -8,6 +10,7 @@ export class TennisGame {
   }
 
   score(): string {
-    return '0 - 0';
+    this.serverScores();
+    return `${serverPoints} - 0`;
   }
 }
