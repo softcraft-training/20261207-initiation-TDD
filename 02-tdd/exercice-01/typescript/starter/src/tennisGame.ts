@@ -8,6 +8,6 @@ export class TennisGame {
   }
 
   score(): string {
-    throw new Error("À implémenter");
+    return '0 - 0';
   }
 }
