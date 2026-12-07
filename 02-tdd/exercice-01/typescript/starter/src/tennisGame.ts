@@ -1,8 +1,12 @@
 let serverPoints = 0;
 export class TennisGame {
 
-  serverScores(): void {
-    serverPoints = 15;
+  serverScores(points: number): void {
+    if(points === 1){
+      serverPoints = 15;
+    } else if(points === 2){
+      serverPoints = 30;
+    }
   }
 
   receiverScores(): void {
@@ -10,7 +14,7 @@ export class TennisGame {
   }
 
   score(): string {
-    this.serverScores();
+    this.serverScores(2);
     return `${serverPoints} - 0`;
   }
 }
