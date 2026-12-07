@@ -15,8 +15,8 @@ export class TennisGame {
     throw new Error("À implémenter");
   }
 
-  score(): string {
-    this.serverScores(3);
+  score(sPoints: number): string {
+    this.serverScores(sPoints);
     return `${serverPoints} - 0`;
   }
 }
