@@ -13,23 +13,20 @@ export class TennisGame {
 
   score(): string {
 
-    if(this.serverPoint === 3 && this.receiverPoint === 3) {
-      return 'Égalité';
-    }
     if(this.serverPoint === 4 && this.receiverPoint === 3) {
       return 'Avantage serveur';
     }
     if(this.serverPoint === 3 && this.receiverPoint === 4) {
       return 'Avantage receveur';
     }
+    if(this.serverPoint === this.receiverPoint && this.serverPoint >= 3) {
+      return 'Égalité';
+    }
     if(this.serverPoint >= 4) {
       return 'Jeu serveur';
     }
     if(this.receiverPoint >= 4) {
       return 'Jeu receveur';
-    }
-    if(this.serverPoint === 3 && this.receiverPoint === 3) {
-      return 'Égalité';
     }
 
     return `${points[this.serverPoint]} - ${points[this.receiverPoint]}`;
