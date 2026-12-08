@@ -1,11 +1,11 @@
-import { Email, Payment, YearMonth } from "./models";
+import {Email, Payment, YearMonth} from "./models";
 
 export interface PaymentRepository {
-  /** Retourne les paiements effectués par l'utilisateur pendant le mois donné. */
-  fetchPayments(userId: string, month: YearMonth): Payment[];
+    /** Retourne les paiements effectués par l'utilisateur pendant le mois donné. */
+    fetchPayments(userId: string, month: YearMonth): Payment[];
 }
 
 export interface EmailSender {
-  /** Envoie un email à l'utilisateur. */
-  sendEmail(userId: string, email: Email): void;
+    /** Envoie un email à l'utilisateur. */
+    sendEmail(userId: string, email: Email): void;
 }
